@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Galeria</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Sistema EPI</h2>
+
+<a href="/">🏠 Dashboard</a>
+
+<a href="/galeria">🖼 Galeria</a>
+
+</div>
+
+<div class="conteudo">
+
+<h1>Infrações Registradas</h1>
+
+<div class="galeria">
+
+{% for img in imagens %}
+
+<div class="foto">
+
+<img src="/infracoes/{{ img }}">
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>

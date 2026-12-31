@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Sistema Inteligente de EPI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Sistema EPI</h2>
+
+    <a href="/">🏠 Dashboard</a>
+
+    <a href="/galeria">🖼 Galeria</a>
+
+    <a href="#">📄 Relatórios</a>
+
+</div>
+
+<div class="conteudo">
+
+    <h1>Painel de Monitoramento</h1>
+
+    <div class="cards">
+
+        <div class="card azul">
+
+            <h2>{{ total }}</h2>
+
+            <p>Total de Eventos</p>
+
+        </div>
+
+        <div class="card vermelho">
+
+            <h2>{{ infracoes }}</h2>
+
+            <p>Sem Capacete</p>
+
+        </div>
+
+        <div class="card verde">
+
+            <h2>{{ imagens }}</h2>
+
+            <p>Fotos Registradas</p>
+
+        </div>
+
+        <div class="card online">
+
+            <h2>ONLINE</h2>
+
+            <p>Sistema</p>
+
+        </div>
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Resumo das Detecções</h2>
+
+        <img src="{{ url_for('static', filename='grafico.png') }}">
+
+    </div>
+
+    <div class="tabela">
+
+        <h2>Últimos Eventos</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Data</th>
+                <th>Hora</th>
+                <th>Evento</th>
+
+            </tr>
+
+            {% for e in eventos %}
+
+            <tr>
+
+                <td>{{ e[1] }}</td>
+
+                <td>{{ e[2] }}</td>
+
+                <td>{{ e[3] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
